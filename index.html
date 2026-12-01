@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="caja" id="caja">
+        <h1>Pomodoro Timer</h1>
+
+        <p id="tipo" class="tipo">Trabajo</p>
+        <p id="tiempo" class="tiempo" aria-live="polite">25:00</p>
+
+        <div class="botones">
+            <button id="btnIniciar" aria-label="Iniciar o pausar el temporizador">Iniciar</button>
+            <button id="btnReiniciar" aria-label="Reiniciar el temporizador">Reiniciar</button>
+        </div>
+
+        <p>Sesiones de trabajo completadas: <b id="contador">0</b></p>
+
+        <h2>Configuracion (minutos)</h2>
+        <div class="config">
+            <label for="minTrabajo">Trabajo</label>
+            <input type="number" id="minTrabajo" value="25" min="1">
+
+            <label for="minCorto">Descanso corto</label>
+            <input type="number" id="minCorto" value="5" min="1">
+
+            <label for="minLargo">Descanso largo</label>
+            <input type="number" id="minLargo" value="15" min="1">
+        </div>
+        <button id="btnGuardar" class="btn-guardar">Guardar</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
