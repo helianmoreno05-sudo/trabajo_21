@@ -4,7 +4,30 @@ let btnIniciar = document.getElementById("btnIniciar");
 let btnReiniciar = document.getElementById("btnReiniciar");
 let contadorTexto = document.getElementById("contador");
 
-let sonido = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
+// el sonido se crea con JavaScript, asi no necesita internet ni un archivo de audio
+let audio = null;
+
+function sonar() {
+    if (audio == null) {
+        audio = new AudioContext();
+    }
+
+    // 3 pitidos seguidos
+    for (let i = 0; i < 3; i++) {
+        let pitido = audio.createOscillator();
+        let volumen = audio.createGain();
+
+        pitido.frequency.value = 880; // que tan agudo suena
+        volumen.gain.value = 0.3;     // que tan fuerte suena
+
+        pitido.connect(volumen);
+        volumen.connect(audio.destination);
+
+        let inicio = audio.currentTime + i * 0.4;
+        pitido.start(inicio);
+        pitido.stop(inicio + 0.25);
+    }
+}
 
 // minutos de cada sesion
 let minTrabajo = 25;
@@ -50,6 +73,12 @@ function iniciarPausar() {
         corriendo = false;
         btnIniciar.textContent = "Continuar";
     } else {
+        // el navegador solo deja sonar si el usuario hizo clic antes,
+        // por eso el audio se prepara aqui cuando se presiona Iniciar
+        if (audio == null) {
+            audio = new AudioContext();
+        }
+
         // iniciar o continuar
         corriendo = true;
         btnIniciar.textContent = "Pausar";
@@ -68,7 +97,9 @@ function terminoSesion() {
     clearInterval(intervalo);
     corriendo = false;
     btnIniciar.textContent = "Iniciar";
-    sonido.play();
+
+    // suena cuando llega a 0
+    sonar();
 
     if (sesion == "trabajo") {
         sesionesHechas++;
